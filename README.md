@@ -1,87 +1,104 @@
-<p align="center">
-  <a href="https://github.com/lucide-icons/lucide">
-    <img src="https://lucide.dev/package-logos/lucide-react.svg" alt="Lucide icon library for React applications." width="540">
-  </a>
-</p>
+# Heritage & Harmony
 
-<p align="center">
-Lucide icon library for React applications.
-</p>
+A wedding planner for couples who are bringing two cultures together.
 
-<div align="center">
+![Heritage and Harmony home page](docs/screenshots/home.webp)
 
-  [![npm](https://img.shields.io/npm/v/lucide-react?color=blue)](https://www.npmjs.com/package/lucide-react)
-  ![NPM Downloads](https://img.shields.io/npm/dw/lucide-react)
-  [![License](https://img.shields.io/badge/license-ISC-green)](https://lucide.dev/license)
-</div>
+Heritage & Harmony is a wedding planning platform for **cross-cultural Indian weddings**, where two families bring different communities, rituals, cuisines and expectations. It helps a couple plan everything in one place: rituals, guests, budget, timeline and destination. It also includes a set of rule-based "intelligence" engines that suggest how to blend both cultures.
 
-<p align="center">
-  <a href="https://lucide.dev/guide/">About</a>
-  ·
-  <a href="https://lucide.dev/icons/">Icons</a>
-  ·
-  <a href="https://lucide.dev/guide/react">Documentation</a>
-  ·
-  <a href="https://lucide.dev/license">License</a>
-</p>
+| Rituals and cultural fusion | Budget |
+|---|---|
+| ![Rituals and cultural fusion](docs/screenshots/rituals.webp) | ![Budget](docs/screenshots/budget.webp) |
+| **Guests and RSVP** | **Timeline** |
+| ![Guests and RSVP](docs/screenshots/guests.webp) | ![Timeline](docs/screenshots/timeline.webp) |
 
-# Lucide React
+## The problem
 
-Implementation of the Lucide icon library for React applications.
+A Parsi and Punjabi wedding, or a Gujarati and Tamil one, has two sets of rituals, foods and family expectations. General planning tools handle a guest list and a budget, but not which ceremonies fit together or who officiates each one.
 
-## Installation
+## Features
 
-```sh
-pnpm add lucide-react
+**For couples**
+- **Couple dashboard** with a wedding profile for both partners and their communities
+- **Rituals & cultural fusion**: plan ceremonies from both traditions side by side
+- **Guest management**: RSVP status, bride/groom/joint side, meal preference (incl. Jain, vegan, halal), accommodation, plus-ones and table assignment
+- **Budget management**: planned vs actual spend across categories (venue, catering, décor, outfits & jewellery, rituals…), paid status and due dates, in INR
+- **Timeline**: multi-day event schedule
+- **Destination discovery**: Udaipur, Jaipur, Goa, Kerala
+- **Wedding concierge**: a rule-based chat assistant that answers questions about rituals, cultures, vendors, budget, guests and destinations by keyword matching
+
+**Planning intelligence (rule-based)**
+
+The "AI Board" is powered by deterministic engines in `server/services/aiEngines.js`, built on a cultural knowledge base (music, colours, signature food, key rituals and officiant for each community):
+- Cultural Fusion engine · Ritual Intelligence · Family Harmony
+- Smart Vendor matching · Budget & Timeline Optimizer · Digital Wedding Twin
+
+These are hand-written rules, not machine-learning or LLM models.
+
+**For admins**
+- Admin dashboard for enquiries, consultations, vendors, destinations and users (role-based access)
+
+**Website**
+- Luxury marketing site with service pages (complete planning, destination weddings, cross-cultural, traditional ceremonies, venue selection, décor, photography & film, entertainment, guest experience), plus smooth scrolling and cinematic animations
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C[React app] -->|JWT| API[Express API]
+  API --> E[Rule-based engines<br/>and concierge]
+  E --> K[Cultural knowledge base]
+  API --> M[(MongoDB)]
+  API -.->|MongoDB not running| J[(Local JSON file)]
 ```
 
-```sh
-npm install lucide-react
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite, React Router 7, Tailwind CSS 4, Framer Motion, GSAP, Lenis, Axios, Lucide |
+| Backend | Node.js, Express 5, JWT auth, bcryptjs |
+| Database | MongoDB via Mongoose, with an automatic fallback to a local JSON file store when MongoDB isn't available |
+
+## Project structure
+```
+client/                React app (pages, components/{budget,guests,rituals,timeline,destinations,portal})
+server/
+  routes/              auth, wedding, rituals, vendors, budget, guests, timeline, destinations, enquiries, admin, ai, concierge
+  models/              User, WeddingProfile, Ritual, Vendor, Budget, Guest, Timeline, Destination, Enquiry, Consultation
+  services/            aiEngines.js (rule-based engines), conciergeEngine.js
+  seeds/seedData.js    demo data
+  verify_*.js          end-to-end API flow checks
 ```
 
-```sh
-yarn add lucide-react
+## Getting started
+```bash
+# API
+cd server
+npm install
+cp .env.example .env     # MONGODB_URI, JWT_SECRET, CLIENT_URL, PORT
+npm run dev              # http://localhost:5000  (uses the local JSON store if MongoDB isn't running)
+
+# Client
+cd client
+npm install
+npm run dev              # http://localhost:5173  (VITE_API_URL defaults to http://localhost:5000/api)
 ```
+`npm test` in `server/` runs the API checks against a running server, and `verify_*.js` check each flow the same way. `JWT_SECRET` is required in production. The demo accounts come from the seed data and are for local use only.
 
-```sh
-bun add lucide-react
-```
+## Next steps
 
-## Documentation
+- Move the flow checks into an automated test suite
+- Let families comment on and approve plans
+- Vendor accounts with real availability
 
-For full documentation, visit [lucide.dev](https://lucide.dev/guide/packages/lucide-react)
+## Credits
+- Imagery in `client/src/assets/` is used for demonstration. Third-party images keep their original licenses.
+- Fonts: Cinzel (Google Fonts, SIL OFL).
 
-## Community
+## Author
 
-Join the [Discord server](https://discord.gg/EH6nSts) to chat with the maintainers and other users.
+**Hetvi Gajera** · [Portfolio](https://hetvi-gajera.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/hetvi-gajera-687953258/) · [GitHub](https://github.com/hetviigajeraa)
 
 ## License
-
-Lucide is licensed under the ISC license. See [LICENSE](https://lucide.dev/license).
-
-[//]: <> (Sponsors)
-
-## Sponsors
-
-<a href="https://vercel.com?utm_source=lucide&utm_campaign=oss">
-  <img src="https://lucide.dev/vercel.svg" alt="Powered by Vercel" width="200" />
-</a>
-
-<a href="https://www.digitalocean.com/?refcode=b0877a2caebd&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge"><img src="https://lucide.dev/digitalocean.svg" width="200" alt="DigitalOcean Referral Badge" /></a>
-
-### Hero backers 🦸
-
-<a href="https://zephyr-cloud.io/"><img src="https://lucide.dev/sponsors/zephyr-cloud.svg" width="180" alt="Zephyr Cloud – From idea to prod: fast micro-frontend delivery!" /></a>
-
-### Awesome backers 🍺
-
-<a href="https://github.com/pdfme/pdfme"><img src="https://lucide.dev/sponsors/pdfme.svg" width="180" alt="pdfme – Open-source PDF generation library built with TypeScript and React." /></a>
-<a href="https://www.paxhistoria.co/"><img src="https://lucide.dev/sponsors/paxhistoria.svg?" width="180" alt="Pax Historia – An alternate history sandbox game" /></a>
-
-### Backers ☕
-
-<a href="https://www.fina.money/"><img src="https://lucide.dev/sponsors/fina-money.png" width="180" alt="Fina Money – Modular Finance Tracker" /></a>
-
-### Other contributors 💸
-
-You can find all our past and non-recurring financial contributors at [our Open Collective page](https://opencollective.com/lucide-icons).
+[MIT](LICENSE) © 2026 Hetvi Gajera. This covers the source code only.
