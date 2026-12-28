@@ -1,5 +1,7 @@
 # Heritage & Harmony
 
+[![checks](https://github.com/hetviigajeraa/AI-wedding-planner/actions/workflows/checks.yml/badge.svg)](https://github.com/hetviigajeraa/AI-wedding-planner/actions/workflows/checks.yml)
+
 A wedding planner for couples who are bringing two cultures together.
 
 ![Heritage and Harmony home page](docs/screenshots/home.webp)
